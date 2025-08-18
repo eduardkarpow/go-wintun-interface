@@ -1,3 +1,3 @@
-module github.com/eduardkarpow/go-wintun-inteface
+module github.com/eduardkarpow/go-wintun-interface
 
 go 1.25.0
