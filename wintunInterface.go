@@ -34,12 +34,7 @@ var (
 	wintunGetAdapterLUID       *syscall.Proc
 )
 
-func LoadRequiredDLLOptions() {
-	wintunDLL, err := syscall.LoadDLL("wintun.dll")
-
-	if err != nil {
-		log.Fatal("Can't open dll file")
-	}
+func LoadRequiredDLLOptions(wintunDLL *syscall.DLL) {
 
 	//load wintun functions
 	wintunCreateAdapter = wintunDLL.MustFindProc("WintunCreateAdapter")
@@ -190,8 +185,4 @@ func GetAdapterLUID(adapter WINTUN_ADAPTER_HANDLE) (uint64, error) {
 		return 0, fmt.Errorf("WintunGetAdapterLUID failed: %v\n", err)
 	}
 	return luid, nil
-}
-
-func GetWintunDLL() *syscall.DLL {
-	return wintunDLL
 }
