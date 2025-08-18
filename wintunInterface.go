@@ -191,3 +191,7 @@ func GetAdapterLUID(adapter WINTUN_ADAPTER_HANDLE) (uint64, error) {
 	}
 	return luid, nil
 }
+
+func GetWintunDLL() *syscall.DLL {
+	return wintunDLL
+}
